@@ -1,4 +1,4 @@
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+<div x-data="{ tab: $wire.entangle('activeTab') }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
     {{-- Top Barber Bar + Work Counter + 2-Screen Switcher --}}
     <div class="salon-surface p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="flex items-center gap-4">
@@ -22,13 +22,15 @@
 
         <div class="flex flex-wrap items-center gap-2 bg-cream p-1.5 rounded-2xl border border-black/[0.06]">
             <button type="button"
-                    wire:click="switchTab('chair')"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer {{ $activeTab === 'chair' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal' }}">
+                    @click="tab = 'chair'"
+                    :class="tab === 'chair' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal'"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer active:scale-95">
                 Today’s Customers
             </button>
             <button type="button"
-                    wire:click="switchTab('history')"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer {{ $activeTab === 'history' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal' }}">
+                    @click="tab = 'history'"
+                    :class="tab === 'history' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal'"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer active:scale-95">
                 Customer History &amp; Formulas
             </button>
         </div>
@@ -42,7 +44,7 @@
     @endif
 
     {{-- SCREEN 1: TODAY'S CUSTOMERS (CURRENT CLIENT PINNED + TIMELINE) --}}
-    @if($activeTab === 'chair')
+    <div x-show="tab === 'chair'" class="space-y-6">
         @if($currentClient)
             <div class="salon-surface p-6 sm:p-8 border border-black/[0.08]">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-black/[0.06]">
@@ -163,10 +165,10 @@
                 <p class="text-xs text-charcoal-muted">No pending guests queued behind your current client.</p>
             @endif
         </div>
-    @endif
+    </div>
 
     {{-- SCREEN 2: CUSTOMER HISTORY & HAIR COLOR FORMULAS --}}
-    @if($activeTab === 'history')
+    <div x-show="tab === 'history'" style="display: none;" class="space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-4 salon-surface p-5 space-y-4">
                 <div>
@@ -254,7 +256,7 @@
                 </div>
             </div>
         </div>
-    @endif
+    </div>
 
     {{-- 1-SCREEN COMPLETE CUT MODAL (PHOTO + SPLIT-BARBER + REGISTER SETTLEMENT) --}}
     @if($showCompleteModal)

@@ -24,11 +24,11 @@
             </div>
 
             <div class="flex flex-col sm:flex-row justify-center gap-3">
-                <a href="{{ route('customer.queue') }}"
+                <a href="{{ route('customer.queue') }}" wire:navigate.hover
                    class="btn-3d-dark min-h-[46px] inline-flex items-center justify-center px-6 py-2.5 rounded-full text-white text-sm font-medium">
                     Track My Turn
                 </a>
-                <a href="{{ route('customer.account') }}"
+                <a href="{{ route('customer.account') }}" wire:navigate.hover
                    class="btn-3d-light min-h-[46px] inline-flex items-center justify-center px-6 py-2.5 rounded-full text-charcoal text-sm font-medium">
                     View My Bookings
                 </a>
@@ -250,8 +250,11 @@
                             </button>
 
                             <button type="button" wire:click="verifyAndConfirm"
+                                    wire:loading.attr="disabled"
+                                    wire:loading.class="opacity-75"
                                     class="btn-3d-dark w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full text-white text-sm font-semibold cursor-pointer">
-                                {{ $otpSent ? 'Verify & Confirm Chair · ₹' . $summary['total'] : 'Send OTP & Continue →' }}
+                                <span wire:loading.remove wire:target="verifyAndConfirm">{{ $otpSent ? 'Verify & Confirm Chair · ₹' . $summary['total'] : 'Send OTP & Continue →' }}</span>
+                                <span wire:loading wire:target="verifyAndConfirm">Confirming…</span>
                             </button>
                         </div>
                     </div>
@@ -289,8 +292,11 @@
                         <span class="text-white/75 ml-1">· {{ $selectedSlot }} ({{ $summary['duration'] }}m)</span>
                     </div>
                     <button type="button" wire:click="goToStep(2)"
+                            wire:loading.attr="disabled"
+                            wire:loading.class="opacity-75"
                             class="btn-gold min-h-[40px] px-5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer shrink-0">
-                        Continue →
+                        <span wire:loading.remove wire:target="goToStep(2)">Continue →</span>
+                        <span wire:loading wire:target="goToStep(2)">Loading…</span>
                     </button>
                 </div>
             </div>

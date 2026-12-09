@@ -24,7 +24,7 @@
                         <span>Book an Appointment</span>
                         <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                     </a>
-                    <a href="{{ route('customer.queue') }}"
+                    <a href="{{ route('customer.queue') }}" wire:navigate.hover
                        class="btn-3d-light relative inline-flex items-center justify-center min-h-[48px] px-6 sm:px-7 py-3 rounded-full text-charcoal text-sm font-medium">
                         <img src="/images/comb-3d.png"
                              alt="3D Comb"
@@ -42,7 +42,7 @@
                 </div>
 
                 {{-- Overlapping Returning-Client Quick Rebook --}}
-                <a href="{{ route('customer.book', ['repeat' => 1]) }}"
+                <a href="{{ route('customer.book', ['repeat' => 1]) }}" wire:navigate.hover
                    class="mt-3.5 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-5 sm:right-5 bg-white/95 backdrop-blur-md border border-black/[0.08] rounded-2xl p-3 sm:p-3.5 shadow-[0_14px_34px_-12px_rgba(20,20,22,0.14)] flex items-center justify-between gap-3 hover:border-gold transition">
                     <div class="flex items-center gap-3 min-w-0">
                         <img src="{{ $customer['last_visit']['photos'][0]['path'] }}"
@@ -79,6 +79,8 @@
                     @php $catCount = $categoryCounts[$category] ?? 0; @endphp
                     <button type="button"
                             wire:click="setCategory('{{ $category }}')"
+                            wire:loading.class="opacity-70 scale-95"
+                            wire:target="setCategory('{{ $category }}')"
                             class="min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 {{ $activeCategory === $category ? 'bg-white text-charcoal shadow-xs font-semibold' : 'text-charcoal-muted hover:text-charcoal' }}">
                         <span>{{ $category }}</span>
                         @if($catCount > 0)
@@ -115,8 +117,11 @@
                     </div>
                     <button type="button"
                             wire:click="continueToBook"
+                            wire:loading.attr="disabled"
+                            wire:loading.class="opacity-75"
                             class="btn-3d-dark min-h-[44px] px-6 py-2.5 rounded-full text-white text-sm font-medium cursor-pointer">
-                        Pick Barber &amp; Time →
+                        <span wire:loading.remove wire:target="continueToBook">Pick Barber &amp; Time →</span>
+                        <span wire:loading wire:target="continueToBook">Opening…</span>
                     </button>
                 </div>
             </div>
@@ -127,6 +132,8 @@
                 @php $isSelected = in_array($service['id'], $selectedServices, true); @endphp
                 <button type="button"
                         wire:click="toggleService('{{ $service['id'] }}')"
+                        wire:loading.class="opacity-80 scale-[0.985]"
+                        wire:target="toggleService('{{ $service['id'] }}')"
                         class="text-left rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5 transition cursor-pointer border active:scale-[0.99] {{ $isSelected ? 'bg-amber-soft border-gold ring-1 ring-gold shadow-[0_10px_26px_-12px_rgba(194,150,83,0.35)]' : 'bg-white border-black/[0.07] hover:border-gold/60 hover:-translate-y-0.5 shadow-[0_6px_20px_-10px_rgba(20,20,22,0.06)]' }}">
                     <div class="min-w-0 space-y-1">
                         <div class="flex items-start justify-between gap-3">
@@ -186,7 +193,7 @@
                                 <img src="/images/call-3d.png" alt="Call" class="w-4 h-4 object-contain call-3d-anim">
                                 <span>Call</span>
                             </a>
-                            <a href="{{ route('customer.book', ['barber' => $barber['id']]) }}"
+                            <a href="{{ route('customer.book', ['barber' => $barber['id']]) }}" wire:navigate.hover
                                class="btn-3d-dark min-h-[34px] inline-flex items-center px-3.5 py-1 rounded-full text-white font-medium">
                                 Book
                             </a>
@@ -207,8 +214,11 @@
                 </div>
                 <button type="button"
                         wire:click="continueToBook"
+                        wire:loading.attr="disabled"
+                        wire:loading.class="opacity-75"
                         class="btn-gold min-h-[40px] px-4 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0">
-                    Pick Time →
+                    <span wire:loading.remove wire:target="continueToBook">Pick Time →</span>
+                    <span wire:loading wire:target="continueToBook">Opening…</span>
                 </button>
             </div>
         </div>

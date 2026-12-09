@@ -28,14 +28,14 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-muted">
-                <a href="{{ route('customer.home') }}#services" class="hover:text-charcoal transition">Menu</a>
-                <a href="{{ route('customer.home') }}#barbers" class="hover:text-charcoal transition">Barbers</a>
-                <a href="{{ route('customer.queue') }}"
+                <a href="{{ route('customer.home') }}#services" wire:navigate.hover class="hover:text-charcoal transition">Menu</a>
+                <a href="{{ route('customer.home') }}#barbers" wire:navigate.hover class="hover:text-charcoal transition">Barbers</a>
+                <a href="{{ route('customer.queue') }}" wire:navigate.hover
                    class="hover:text-charcoal transition flex items-center gap-2 {{ request()->routeIs('customer.queue') ? 'text-charcoal font-semibold' : '' }}">
                     <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
                     Live Queue
                 </a>
-                <a href="{{ route('customer.account') }}"
+                <a href="{{ route('customer.account') }}" wire:navigate.hover
                    class="hover:text-charcoal transition {{ request()->routeIs('customer.account') ? 'text-charcoal font-semibold' : '' }}">
                     Lookbook
                 </a>
@@ -53,7 +53,7 @@
                     <span>Call</span>
                 </button>
 
-                <a href="{{ route('customer.book') }}"
+                <a href="{{ route('customer.book') }}" wire:navigate.hover
                    class="btn-3d-dark inline-flex items-center justify-center min-h-[38px] sm:min-h-[40px] px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-white text-xs sm:text-sm font-medium">
                     Book Chair
                 </a>
@@ -128,25 +128,25 @@
     </footer>
 
     {{-- Safe-Area Mobile Bottom Nav --}}
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg border-t border-black/[0.08] shadow-[0_-8px_24px_-12px_rgba(20,20,22,0.12)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center justify-around">
-        <a href="{{ route('customer.home') }}"
-           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium transition {{ request()->routeIs('customer.home') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-black/[0.08] shadow-[0_-8px_24px_-12px_rgba(20,20,22,0.12)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center justify-around">
+        <a href="{{ route('customer.home') }}" wire:navigate
+           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium transition active:scale-95 {{ request()->routeIs('customer.home') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
             <span>Menu</span>
         </a>
-        <a href="{{ route('customer.book') }}"
-           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium transition {{ request()->routeIs('customer.book') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
+        <a href="{{ route('customer.book') }}" wire:navigate
+           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium transition active:scale-95 {{ request()->routeIs('customer.book') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
             <span>Book</span>
         </a>
-        <a href="{{ route('customer.queue') }}"
-           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium relative transition {{ request()->routeIs('customer.queue') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
+        <a href="{{ route('customer.queue') }}" wire:navigate
+           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium relative transition active:scale-95 {{ request()->routeIs('customer.queue') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
             <span class="w-1.5 h-1.5 rounded-full bg-sage absolute top-1.5 right-3.5"></span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0z"/></svg>
             <span>Queue</span>
         </a>
-        <a href="{{ route('customer.account') }}"
-           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium transition {{ request()->routeIs('customer.account') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
+        <a href="{{ route('customer.account') }}" wire:navigate
+           class="flex flex-col items-center justify-center min-h-[44px] min-w-[68px] gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium transition active:scale-95 {{ request()->routeIs('customer.account') ? 'text-charcoal font-semibold bg-cream' : 'text-charcoal-muted' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0zM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632z"/></svg>
             <span>Lookbook</span>
         </a>

@@ -1,4 +1,4 @@
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+<div x-data="{ tab: $wire.entangle('activeTab') }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
     {{-- Top Workspace Header + 3-Screen Sub-Tabs --}}
     <div class="salon-surface p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div>
@@ -13,28 +13,31 @@
 
         <div class="flex flex-wrap items-center gap-2 bg-cream p-1.5 rounded-2xl border border-black/[0.06]">
             <button type="button"
-                    wire:click="switchTab('bookings')"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer {{ $activeTab === 'bookings' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal' }}">
+                    @click="tab = 'bookings'"
+                    :class="tab === 'bookings' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal'"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer active:scale-95">
                 Today’s Bookings ({{ count($allBookings) }})
             </button>
             <button type="button"
-                    wire:click="switchTab('walkin')"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer {{ $activeTab === 'walkin' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal' }}">
+                    @click="tab = 'walkin'"
+                    :class="tab === 'walkin' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal'"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer active:scale-95">
                 + Walk-In Entry
             </button>
             <button type="button"
-                    wire:click="switchTab('checkout')"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer {{ $activeTab === 'checkout' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal' }}">
+                    @click="tab = 'checkout'"
+                    :class="tab === 'checkout' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal'"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer active:scale-95">
                 Checkout Billing
                 @if($readyCount > 0)
-                    <span class="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] {{ $activeTab === 'checkout' ? 'bg-gold text-charcoal' : 'bg-amber-soft text-gold-dark' }}">{{ $readyCount }}</span>
+                    <span :class="tab === 'checkout' ? 'bg-gold text-charcoal' : 'bg-amber-soft text-gold-dark'" class="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px]">{{ $readyCount }}</span>
                 @endif
             </button>
         </div>
     </div>
 
     {{-- SCREEN 1: TODAY'S BOOKINGS (AAJ KI BOOKINGS) --}}
-    @if($activeTab === 'bookings')
+    <div x-show="tab === 'bookings'" class="space-y-6">
         {{-- KPI Cards + Live Chair Bar --}}
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div class="salon-surface p-4 sm:p-5">
@@ -189,10 +192,10 @@
                 @endforeach
             </div>
         </div>
-    @endif
+    </div>
 
     {{-- SCREEN 2: 2-TAP WALK-IN ENTRY --}}
-    @if($activeTab === 'walkin')
+    <div x-show="tab === 'walkin'" style="display: none;" class="space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-7 salon-surface p-5 sm:p-7 space-y-6">
                 <div>
@@ -316,10 +319,10 @@
                 @endif
             </div>
         </div>
-    @endif
+    </div>
 
     {{-- SCREEN 3: CHECKOUT BILLING & DYNAMIC UPI QR --}}
-    @if($activeTab === 'checkout')
+    <div x-show="tab === 'checkout'" style="display: none;" class="space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-7 salon-surface p-5 sm:p-7 space-y-6">
                 <div>
@@ -442,5 +445,5 @@
                 @endif
             </div>
         </div>
-    @endif
+    </div>
 </div>

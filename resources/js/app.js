@@ -1,9 +1,12 @@
-function initScrollReveals() {
+function initScrollReveals(instantMorph = false) {
     const items = document.querySelectorAll('[data-reveal]');
     if (!items.length) return;
 
-    if (!('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('is-visible'));
+    if (instantMorph || !('IntersectionObserver' in window)) {
+        items.forEach((el) => {
+            el.classList.remove('reveal-on-scroll');
+            el.classList.add('is-visible');
+        });
         return;
     }
 
@@ -21,8 +24,8 @@ function initScrollReveals() {
             });
         },
         {
-            threshold: 0.08,
-            rootMargin: '0px 0px -30px 0px',
+            threshold: 0.05,
+            rootMargin: '0px 0px -10px 0px',
         }
     );
 
@@ -30,7 +33,7 @@ function initScrollReveals() {
         if (!el.classList.contains('is-visible')) {
             el.classList.add('reveal-on-scroll');
             const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
                 requestAnimationFrame(() => el.classList.add('is-visible'));
             } else {
                 observer.observe(el);
@@ -39,12 +42,12 @@ function initScrollReveals() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', initScrollReveals);
-document.addEventListener('livewire:navigated', initScrollReveals);
+document.addEventListener('DOMContentLoaded', () => initScrollReveals(false));
+document.addEventListener('livewire:navigated', () => initScrollReveals(false));
 document.addEventListener('livewire:initialized', () => {
     if (window.Livewire) {
         window.Livewire.hook('morph.updated', () => {
-            requestAnimationFrame(initScrollReveals);
+            initScrollReveals(true);
         });
     }
 });

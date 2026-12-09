@@ -1,4 +1,4 @@
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+<div x-data="{ tab: $wire.entangle('activeTab') }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
     {{-- Header + 2-Screen Switcher --}}
     <div class="salon-surface p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div>
@@ -13,20 +13,22 @@
 
         <div class="flex flex-wrap items-center gap-2 bg-cream p-1.5 rounded-2xl border border-black/[0.06]">
             <button type="button"
-                    wire:click="switchTab('earnings')"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer {{ $activeTab === 'earnings' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal' }}">
+                    @click="tab = 'earnings'"
+                    :class="tab === 'earnings' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal'"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer active:scale-95">
                 Daily Earnings &amp; Register
             </button>
             <button type="button"
-                    wire:click="switchTab('commission')"
-                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer {{ $activeTab === 'commission' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal' }}">
+                    @click="tab = 'commission'"
+                    :class="tab === 'commission' ? 'bg-charcoal text-white shadow-sm' : 'text-charcoal-muted hover:text-charcoal'"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold min-h-[42px] transition cursor-pointer active:scale-95">
                 Staff Commission &amp; Attendance
             </button>
         </div>
     </div>
 
     {{-- SCREEN 1: DAILY EARNINGS + 7-DAY CHART + LIVE REGISTER --}}
-    @if($activeTab === 'earnings')
+    <div x-show="tab === 'earnings'" class="space-y-6">
         {{-- KPI Grid --}}
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div class="salon-surface p-4 sm:p-5">
@@ -194,10 +196,10 @@
                 </div>
             @endif
         </div>
-    @endif
+    </div>
 
     {{-- SCREEN 2: STAFF COMMISSION & ATTENDANCE --}}
-    @if($activeTab === 'commission')
+    <div x-show="tab === 'commission'" style="display: none;" class="space-y-6">
         <div class="salon-surface p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <p class="text-[11px] uppercase tracking-[0.16em] text-gold-dark font-semibold">Payout Period</p>
@@ -274,7 +276,7 @@
                 </div>
             @endforeach
         </div>
-    @endif
+    </div>
 
     {{-- OWNER PIN AUDIT OVERRIDE MODAL --}}
     @if($showPinModal)
