@@ -20,7 +20,15 @@ $app = Application::configure(basePath: dirname(__DIR__))
         );
     })->create();
 
-if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || getenv('VERCEL')) {
+if (
+    isset($_ENV['VERCEL']) ||
+    isset($_SERVER['VERCEL']) ||
+    isset($_SERVER['VERCEL_URL']) ||
+    isset($_SERVER['NOW_REGION']) ||
+    isset($_SERVER['AWS_LAMBDA_FUNCTION_NAME']) ||
+    getenv('VERCEL') ||
+    ! is_writable(__DIR__.'/../storage/framework/views')
+) {
     $app->useStoragePath('/tmp/storage');
 }
 
