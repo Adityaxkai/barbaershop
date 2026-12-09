@@ -6,11 +6,7 @@ class SalonSessionStore
 {
     public static function bookings(): array
     {
-        if (! session()->has('salon_today_bookings')) {
-            session()->put('salon_today_bookings', SalonDemoData::todayBookings());
-        }
-
-        return session('salon_today_bookings', []);
+        return session('salon_today_bookings') ?? SalonDemoData::todayBookings();
     }
 
     public static function saveBookings(array $bookings): void
@@ -20,11 +16,7 @@ class SalonSessionStore
 
     public static function ledger(): array
     {
-        if (! session()->has('salon_register_ledger')) {
-            session()->put('salon_register_ledger', SalonDemoData::initialRegisterLedger());
-        }
-
-        return session('salon_register_ledger', []);
+        return session('salon_register_ledger') ?? SalonDemoData::initialRegisterLedger();
     }
 
     public static function appendLedgerEntry(array $entry): array
@@ -60,11 +52,7 @@ class SalonSessionStore
 
     public static function staffCommissions(): array
     {
-        if (! session()->has('salon_staff_commissions')) {
-            session()->put('salon_staff_commissions', SalonDemoData::staffCommissions());
-        }
-
-        return session('salon_staff_commissions', []);
+        return session('salon_staff_commissions') ?? SalonDemoData::staffCommissions();
     }
 
     public static function saveStaffCommissions(array $staff): void

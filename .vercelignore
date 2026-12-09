@@ -1,0 +1,11 @@
+/vendor
+/node_modules
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/database/*.sqlite
+.env
+.env.*
+27-hair-trimmer.rar
+Salon_App_Blueprint_PWS_Coding.pdf
